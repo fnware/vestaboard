@@ -1,0 +1,31 @@
+[Unit]
+Description=Vestaboard Calendar Display
+Documentation=https://docs.vestaboard.com/docs/read-write-api/endpoints
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+
+WorkingDirectory=/home/pi/vestaboard
+ExecStart=/home/pi/vestaboard/venv/bin/python /home/pi/vestaboard/main.py
+
+# Load secrets from .env (alternative to python-dotenv, belt-and-suspenders)
+EnvironmentFile=/home/pi/vestaboard/.env
+
+# Restart on failure with a short delay, but give up after 3 tries
+# (the timer will retry on the next scheduled run regardless)
+Restart=on-failure
+RestartSec=10s
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+# Basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vestaboard-calendar

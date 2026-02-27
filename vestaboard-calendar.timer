@@ -1,0 +1,14 @@
+[Unit]
+Description=Run Vestaboard Calendar Display every 15 minutes
+Requires=vestaboard-calendar.service
+
+[Timer]
+# Fire 30 seconds after boot (give the network time to come up)
+OnBootSec=30s
+# Then repeat every 15 minutes
+OnUnitActiveSec=15min
+# If the system was off during a scheduled run, fire immediately on next boot
+Persistent=true
+
+[Install]
+WantedBy=timers.target
